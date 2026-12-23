@@ -13,7 +13,6 @@ logging.basicConfig(level=os.getenv("LOG_LEVEL","INFO"))
 log=logging.getLogger("construction-platform")
 APP_ENV=os.getenv("APP_ENV","development")
 COMPOSIO_API_KEY=os.getenv("COMPOSIO_API_KEY","")
-COMPOSIO_USER_ID=os.getenv("COMPOSIO_USER_ID","construction-platform-owner")
 PLATFORM_API_TOKEN=os.getenv("PLATFORM_API_TOKEN","")
 DATABASE_URL=os.getenv("DATABASE_URL","")
 REDIS_URL=os.getenv("REDIS_URL","")
@@ -123,7 +122,7 @@ async def execute(req:ToolExecution):
   async with httpx.AsyncClient(timeout=45) as client:
    response=await client.post(f"https://backend.composio.dev/api/v3/tools/execute/{slug}",
     headers={"x-api-key":COMPOSIO_API_KEY,"content-type":"application/json"},
-    json={"user_id":COMPOSIO_USER_ID,"version":"latest","arguments":req.arguments})
+    json={"version":"latest","arguments":req.arguments})
   ms=int((time.perf_counter()-started)*1000)
   if response.status_code>=400:
    audit(slug,toolkit,"provider_error",ms,{"status_code":response.status_code})
