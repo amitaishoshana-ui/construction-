@@ -38,7 +38,8 @@ LAYERS=[
 engine=None
 if DATABASE_URL:
  try:
-  engine=create_engine(DATABASE_URL,pool_pre_ping=True,pool_size=3,max_overflow=2)
+  db_url=DATABASE_URL.replace("postgres://","postgresql+psycopg://",1).replace("postgresql://","postgresql+psycopg://",1)
+  engine=create_engine(db_url,pool_pre_ping=True,pool_size=3,max_overflow=2)
   with engine.begin() as c:
    c.execute(text("""CREATE TABLE IF NOT EXISTS platform_audit (
     id BIGSERIAL PRIMARY KEY, occurred_at TIMESTAMPTZ NOT NULL, actor TEXT NOT NULL,
