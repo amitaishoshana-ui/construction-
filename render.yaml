@@ -29,7 +29,8 @@ services:
     name: construction-platform-cache
     plan: free
     region: frankfurt
-    maxmemoryPolicy: allkeys_lru
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
 
 databases:
   - name: construction-platform-db
